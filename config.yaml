@@ -1,0 +1,63 @@
+# Principal job agent configuration.
+# Run `python -m jobagent check` after editing to confirm every source works.
+
+search:
+  levels: [principal, staff]        # add "distinguished" if you want it
+  us_only: true                     # remote, hybrid and onsite anywhere in the US
+  max_pages: 10                     # paging cap per query (Workday, Amazon)
+  queries:                          # used by sources that search server-side
+    - principal software engineer
+    - staff software engineer
+  # title_exclude: [...]            # overrides the built-in exclude list
+
+scoring:
+  resume: ~/resumes/YOUR_RESUME.pdf # <-- set this; .pdf, .docx, .md or .txt
+  model: claude-sonnet-5-5          # claude-haiku-5-5 is cheaper, claude-opus-5-5 is stronger
+  min_score: 65                     # report threshold for "Best matches"
+  preferences: |
+    Targeting Principal Software Engineer roles; Staff is acceptable.
+    Strongest in Java backend and distributed systems.
+    Open to remote, hybrid or onsite anywhere in the US.
+
+discovery:                          # Claude + web search, for sites with no public API
+  model: claude-sonnet-5-5
+  max_searches: 6                   # per company per run ($10 per 1,000 searches)
+
+# source types
+#   greenhouse / ashby / lever : token = the slug in the company's job-board URL
+#   workday                    : url = the company's myworkdayjobs.com careers page
+#   amazon                     : amazon.jobs search API
+#   web_search                 : Claude searches the listed careers domains
+companies:
+  # ---- Big Tech
+  - {name: Amazon,     group: big_tech, source: amazon}
+  - {name: NVIDIA,     group: big_tech, source: workday, url: "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"}
+  - {name: Adobe,      group: big_tech, source: workday, url: "https://adobe.wd5.myworkdayjobs.com/external_experienced"}
+  - {name: Salesforce, group: big_tech, source: workday, url: "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site"}
+  - {name: Stripe,     group: big_tech, source: greenhouse, token: stripe}
+  - {name: Airbnb,     group: big_tech, source: greenhouse, token: airbnb}
+  - {name: Databricks, group: big_tech, source: greenhouse, token: databricks}
+  - {name: Palantir,   group: big_tech, source: lever, token: palantir}
+  - {name: Google,     group: big_tech, source: web_search, domains: [google.com]}
+  - {name: Microsoft,  group: big_tech, source: web_search, domains: [microsoft.com]}
+  - {name: Apple,      group: big_tech, source: web_search, domains: [apple.com]}
+  - {name: Meta,       group: big_tech, source: web_search, domains: [metacareers.com]}
+  - {name: Netflix,    group: big_tech, source: web_search, domains: [netflix.net, netflix.com]}
+  - {name: Oracle,     group: big_tech, source: web_search, domains: [oracle.com]}
+
+  # ---- AI labs
+  - {name: Anthropic,       group: ai_labs, source: greenhouse, token: anthropic}
+  - {name: OpenAI,          group: ai_labs, source: ashby, token: openai}
+  - {name: Google DeepMind, group: ai_labs, source: web_search, domains: [deepmind.google, greenhouse.io]}
+
+  # ---- Healthcare tech
+  - {name: UnitedHealth Group / Optum, group: healthcare, source: web_search, domains: [unitedhealthgroup.com]}
+  - {name: CVS Health,      group: healthcare, source: web_search, domains: [cvshealth.com]}
+  - {name: Elevance Health, group: healthcare, source: web_search, domains: [elevancehealth.com]}
+  - {name: Epic,            group: healthcare, source: web_search, domains: [epic.com]}
+
+  # ---- Finance and enterprise
+  - {name: Capital One,    group: finance, source: web_search, domains: [capitalonecareers.com]}
+  - {name: JPMorgan Chase, group: finance, source: web_search, domains: [jpmorganchase.com, jpmorgan.com, oraclecloud.com]}
+  - {name: Visa,           group: finance, source: web_search, domains: [visa.com, smartrecruiters.com]}
+  - {name: Mastercard,     group: finance, source: web_search, domains: [mastercard.com]}
