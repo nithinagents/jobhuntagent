@@ -1,5 +1,9 @@
 {
   "editor.inlineSuggest.enabled": false,
   "github.copilot.enable": { "*": false },
-  "chat.disableAIFeatures": true
+  "chat.disableAIFeatures": true,
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true
+  }
 }
