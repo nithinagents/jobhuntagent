@@ -29,7 +29,7 @@ key, not as the thing to hand me.
 | # | Topic | Files | Status |
 |---|---|---|---|
 | 1 | Job model + Greenhouse collector | `models.py`, `sources.py` | done |
-| 2 | Ashby, Lever, Amazon collectors | `sources.py` | in progress (Ashby done) |
+| 2 | Ashby, Lever, Amazon collectors | `sources.py` | in progress (Ashby done incl. country; Lever next) |
 | 3 | Workday collector (paging, lazy detail fetch) | `sources.py` | |
 | 4 | Title and location filters, with tests | `filters.py` | |
 | 5 | SQLite store and dedupe | `store.py` | |
@@ -57,7 +57,9 @@ key, not as the thing to hand me.
 - Lessons: `.get(k, default)` covers a missing key, not a null, so use `x.get(k) or []`; `not x` treats `None` as false, so use `is False` for tri-state flags; never turn "unknown" into a fact (`remote`, `isListed`).
 - Workspace: git repo, `.venv`, VS Code with AI suggestions off via `.vscode/settings.json`.
 
-**Resume session 2 with:** add the country suffix to `fetch_ashby` (`(j.get("address") or {}).get("postalAddress") ...`), then Lever, then Amazon.
+- 2026-12-13: country suffix added; `fetch_ashby` matches reference on all 904 jobs. GitHub remote `nithinagents/jobhuntagent` set up (pushes as nithinagents with a PAT). Ruff formats on save.
+
+**Resume session 2 with:** Lever questions (epoch millis to date; `workplaceType` to `remote`), then `fetch_lever`, then Amazon.
 
 **Session 1 carry-over question (answered):** one posting lists
 "San Francisco, CA | Seattle, WA". If a company instead publishes that as two
