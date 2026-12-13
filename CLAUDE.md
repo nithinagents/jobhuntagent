@@ -29,7 +29,7 @@ key, not as the thing to hand me.
 | # | Topic | Files | Status |
 |---|---|---|---|
 | 1 | Job model + Greenhouse collector | `models.py`, `sources.py` | done |
-| 2 | Ashby, Lever, Amazon collectors | `sources.py` | in progress (Ashby done incl. country; Lever next) |
+| 2 | Ashby, Lever, Amazon collectors | `sources.py` | in progress (Ashby, Lever done; Amazon next) |
 | 3 | Workday collector (paging, lazy detail fetch) | `sources.py` | |
 | 4 | Title and location filters, with tests | `filters.py` | |
 | 5 | SQLite store and dedupe | `store.py` | |
@@ -59,7 +59,10 @@ key, not as the thing to hand me.
 
 - 2026-12-13: country suffix added; `fetch_ashby` matches reference on all 904 jobs. GitHub remote `nithinagents/jobhuntagent` set up (pushes as nithinagents with a PAT). Ruff formats on save.
 
-**Resume session 2 with:** Lever questions (epoch millis to date; `workplaceType` to `remote`), then `fetch_lever`, then Amazon.
+- 2026-12-13: `fetch_lever` written; matches reference on 309 Palantir jobs (remote gives False instead of None for a missing workplaceType; accepted). Lessons: `d[k]` throws KeyError, `d.get(k)` = Java Map.get; lists only `[i]`; use `[]` for required fields, `.get` for optional; `Job(...)` has no `new`.
+- Teaching style: teach each Python idiom with a Java analogy and a different example; Nithin writes the real line. No syntax quizzes.
+
+**Resume session 2 with:** Amazon (paged search, dedupe across queries with a dict, `id_icims` as job_id).
 
 **Session 1 carry-over question (answered):** one posting lists
 "San Francisco, CA | Seattle, WA". If a company instead publishes that as two
